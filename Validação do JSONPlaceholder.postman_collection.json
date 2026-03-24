@@ -1,0 +1,1260 @@
+{
+	"info": {
+		"_postman_id": "350c6f06-8bae-46d4-8d94-7da5e39dfb6d",
+		"name": "Validação do JSONPlaceholder",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "41171216"
+	},
+	"item": [
+		{
+			"name": "Recursos Posts",
+			"item": [
+				{
+					"name": "Validar o retorno da lista de posts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de posts",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: userId, id, title, body",
+									"pm.test(\"propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(post) {",
+									"        pm.expect(post).to.have.property(\"userId\");",
+									"        pm.expect(post).to.have.property(\"id\");",
+									"        pm.expect(post).to.have.property(\"title\");",
+									"        pm.expect(post).to.have.property(\"body\");",
+									"    });",
+									"});",
+									"",
+									"const expectedSchema = {",
+									"  \"type\": \"array\",  ",
+									"  \"items\": {       ",
+									"    \"type\": \"object\",",
+									"    \"properties\": {",
+									"      \"userId\": { \"type\": \"integer\" },",
+									"      \"id\": { \"type\": \"integer\" },",
+									"      \"title\": { \"type\": \"string\" },",
+									"      \"body\": { \"type\": \"string\" }",
+									"    },",
+									"    \"required\": [\"userId\", \"id\", \"title\", \"body\"]",
+									"  }",
+									"};",
+									"",
+									"// Teste para validar se a resposta segue o esquema esperado",
+									"pm.test(\"Resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar o retorno de um unico id",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de posts",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: userId, id, title, body",
+									"pm.test(\"propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(post) {",
+									"        pm.expect(post).to.have.property(\"userId\");",
+									"        pm.expect(post).to.have.property(\"id\");",
+									"        pm.expect(post).to.have.property(\"title\");",
+									"        pm.expect(post).to.have.property(\"body\");",
+									"    });",
+									"});",
+									"const expectedSchema = {",
+									"  \"type\": \"array\",  ",
+									"  \"items\": {        ",
+									"    \"type\": \"object\",",
+									"    \"properties\": {",
+									"      \"userId\": { \"type\": \"integer\" },",
+									"      \"id\": { \"type\": \"integer\" },",
+									"      \"title\": { \"type\": \"string\" },",
+									"      \"body\": { \"type\": \"string\" }",
+									"    },",
+									"    \"required\": [\"userId\", \"id\", \"title\", \"body\"]",
+									"  }",
+									"};",
+									"",
+									"pm.test(\"Resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts?id=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar o retorno post ERRO - id inexistente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de posts",
+									"pm.test(\"Response contains a list of posts\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: userId, id, title, body",
+									"pm.test(\"Each post should have the correct properties\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(post) {",
+									"        pm.expect(post).to.have.property(\"userId\");",
+									"        pm.expect(post).to.have.property(\"id\");",
+									"        pm.expect(post).to.have.property(\"title\");",
+									"        pm.expect(post).to.have.property(\"body\");",
+									"    });",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts?id=101",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "101"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar criação de post - sucesso",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Obtendo os dados enviados na requisição",
+									"var requestBody = pm.request.body.raw ? JSON.parse(pm.request.body.raw) : {};",
+									"",
+									"// Obtendo o corpo da resposta da requisição",
+									"var responseBody = pm.response.json();",
+									"",
+									"// Teste 1: Verificando se o código de status é 201 (Created)",
+									"pm.test(\"Status code deve ser 201 (Created)\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"// Teste 2: Verificando se a resposta contém os campos esperados: id, title, body e userId",
+									"pm.test(\"O corpo da resposta deve conter os campos: id, title, body e userId\", function () {",
+									"    pm.expect(responseBody).to.have.property('id');",
+									"    pm.expect(responseBody).to.have.property('title');",
+									"    pm.expect(responseBody).to.have.property('body');",
+									"    pm.expect(responseBody).to.have.property('userId');",
+									"});",
+									"",
+									"// Teste 3: Verificando se o título e corpo do post enviados na requisição estão presentes na resposta",
+									"pm.test(\"O título e corpo do post enviados na requisição devem estar presentes na resposta\", function () {",
+									"    pm.expect(responseBody.title).to.eql(requestBody.title);",
+									"    pm.expect(responseBody.body).to.eql(requestBody.body);",
+									"});",
+									"",
+									"// Teste 4: Verificando se a resposta segue o esquema esperado",
+									"const expectedSchema = {",
+									"  \"type\": \"object\",",
+									"  \"properties\": {",
+									"    \"id\": { \"type\": \"integer\" },",
+									"    \"title\": { \"type\": \"string\" },",
+									"    \"body\": { \"type\": \"string\" },",
+									"    \"userId\": { \"type\": \"integer\" }",
+									"  },",
+									"  \"required\": [\"id\", \"title\", \"body\", \"userId\"]",
+									"};",
+									"",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"title\": \"Novo post aaaaa\",\n    \"body\": \"Este \"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar criação de post erro - obrigatoriedade do userId",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Validação do código de status HTTP 500",
+									"pm.test(\"Status Code is 500 Created\", function () {",
+									"    pm.response.to.have.status(500);",
+									"});",
+									"",
+									"// Verificação do conteúdo id na resposta",
+									"pm.test(\"Response body contains expected data\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"id\"); ",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						},
+						{
+							"listen": "prerequest",
+							"script": {
+								"exec": [
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// userID vazio ou com espaço  deverá retornar 500.\n// todos os outros schema não são obrigatórios.\n// userID aceita números e string.\n{\n    \"title\": \"teste\",\n    \"body\": \"teste\",\n    \"userId\":\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Recursos Comentarios",
+			"item": [
+				{
+					"name": "Validar retorno da lista de comentários",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de comentários",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: postId, id, name, email, body",
+									"pm.test(\"Propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(comment) {",
+									"        pm.expect(comment).to.have.property(\"postId\");",
+									"        pm.expect(comment).to.have.property(\"id\");",
+									"        pm.expect(comment).to.have.property(\"name\");",
+									"        pm.expect(comment).to.have.property(\"email\");",
+									"        pm.expect(comment).to.have.property(\"body\");",
+									"    });",
+									"});",
+									"",
+									"// Teste de Schema para validar a estrutura dos comentários",
+									"const expectedSchema = {",
+									"    \"type\": \"array\",  ",
+									"    \"items\": {  ",
+									"        \"type\": \"object\",",
+									"        \"properties\": {",
+									"            \"postId\": { \"type\": \"integer\" },  ",
+									"            \"id\": { \"type\": \"integer\" },      ",
+									"            \"name\": { \"type\": \"string\" },     ",
+									"            \"email\": { \"type\": \"string\" },    ",
+									"            \"body\": { \"type\": \"string\" }      ",
+									"        },",
+									"        \"required\": [\"postId\", \"id\", \"name\", \"email\", \"body\"]  // Todos os campos são obrigatórios",
+									"    }",
+									"};",
+									"",
+									"// Teste para validar se a resposta segue o esquema esperado",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar retorno de um unico usuário",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de comentários",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: postId, id, name, email, body",
+									"pm.test(\"Propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(comment) {",
+									"        pm.expect(comment).to.have.property(\"postId\");",
+									"        pm.expect(comment).to.have.property(\"id\");",
+									"        pm.expect(comment).to.have.property(\"name\");",
+									"        pm.expect(comment).to.have.property(\"email\");",
+									"        pm.expect(comment).to.have.property(\"body\");",
+									"    });",
+									"});",
+									"",
+									"// Teste de Schema para validar a estrutura dos comentários",
+									"const expectedSchema = {",
+									"    \"type\": \"array\",  // A resposta é um array de objetos",
+									"    \"items\": {  // Cada item dentro do array deve ser um objeto com o seguinte formato",
+									"        \"type\": \"object\",",
+									"        \"properties\": {",
+									"            \"postId\": { \"type\": \"integer\" },  ",
+									"            \"id\": { \"type\": \"integer\" },      ",
+									"            \"name\": { \"type\": \"string\" },     ",
+									"            \"email\": { \"type\": \"string\" },    ",
+									"            \"body\": { \"type\": \"string\" }      ",
+									"        },",
+									"        \"required\": [\"postId\", \"id\", \"name\", \"email\", \"body\"]  ",
+									"    }",
+									"};",
+									"",
+									"// Teste para validar se a resposta segue o esquema esperado",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments?id=2",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "2"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar retorno de um unico usuário erro - id inexistente",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de comentários",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: postId, id, name, email, body",
+									"pm.test(\"Propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(comment) {",
+									"        pm.expect(comment).to.have.property(\"postId\");",
+									"        pm.expect(comment).to.have.property(\"id\");",
+									"        pm.expect(comment).to.have.property(\"name\");",
+									"        pm.expect(comment).to.have.property(\"email\");",
+									"        pm.expect(comment).to.have.property(\"body\");",
+									"    });",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments?id=600",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "600"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar criação comentários",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 201 (Created)",
+									"pm.test(\"Status Code is 201 Created\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"// Teste para validar que o novo comentário foi criado corretamente",
+									"pm.test(\"Corpo e validação de mensagem\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"postId\");",
+									"    pm.expect(jsonData).to.have.property(\"name\");",
+									"    pm.expect(jsonData).to.have.property(\"email\");",
+									"    pm.expect(jsonData).to.have.property(\"body\");",
+									"    pm.expect(jsonData).to.have.property(\"id\").that.is.a('number');",
+									"});",
+									"",
+									"// Teste de Schema para validar a estrutura do comentário criado",
+									"const expectedSchema = {",
+									"    \"type\": \"object\",  ",
+									"    \"properties\": {",
+									"        \"postId\": { \"type\": \"integer\" },  ",
+									"        \"id\": { \"type\": \"integer\" },      ",
+									"        \"name\": { \"type\": \"string\" },     ",
+									"        \"email\": { \"type\": \"string\" },    ",
+									"        \"body\": { \"type\": \"string\" }      ",
+									"    },",
+									"    \"required\": [\"postId\", \"id\", \"name\", \"email\", \"body\"]  ",
+									"};",
+									"",
+									"// Teste para validar se a resposta segue o esquema esperado",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"postId\": 1,\n    \"name\": \"Novo Comentário\",\n    \"email\": \"comentario@exemplo.com\",\n    \"body\": \"Este é o conteúdo do novo comentário.\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar criação dos comentários erro - obrigatoriedade do postId",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 201 (Created)",
+									"pm.test(\"Status Code is 500 Created\", function () {",
+									"    pm.response.to.have.status(500);",
+									"});",
+									"",
+									"// Teste para validar que o novo comentário foi criado corretamente",
+									"pm.test(\"Corpo e validação de mensagem\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"postId\");",
+									"    pm.expect(jsonData).to.have.property(\"name\");",
+									"    pm.expect(jsonData).to.have.property(\"email\");",
+									"    pm.expect(jsonData).to.have.property(\"body\");",
+									"    pm.expect(jsonData).to.have.property(\"id\").that.is.a('number');",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "// postId vazio ou com espaço  deverá retornar 500.\n// todos os outros schema não são obrigatórios.\n//  postiD aceita números e string.\n{\n    \"postId\":  ,\n    \"name\": \" \",\n    \"email\": \"\",\n    \"body\": \" \"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SUCESSO POST",
+			"item": [
+				{
+					"name": "Validar o retorno da lista de posts Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de posts",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: userId, id, title, body",
+									"pm.test(\"propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(post) {",
+									"        pm.expect(post).to.have.property(\"userId\");",
+									"        pm.expect(post).to.have.property(\"id\");",
+									"        pm.expect(post).to.have.property(\"title\");",
+									"        pm.expect(post).to.have.property(\"body\");",
+									"    });",
+									"});",
+									"",
+									"const expectedSchema = {",
+									"  \"type\": \"array\",  ",
+									"  \"items\": {        ",
+									"    \"type\": \"object\",",
+									"    \"properties\": {",
+									"      \"userId\": { \"type\": \"integer\" },",
+									"      \"id\": { \"type\": \"integer\" },",
+									"      \"title\": { \"type\": \"string\" },",
+									"      \"body\": { \"type\": \"string\" }",
+									"    },",
+									"    \"required\": [\"userId\", \"id\", \"title\", \"body\"]",
+									"  }",
+									"};",
+									"",
+									"pm.test(\"Resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									"",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar criação de post - sucesso Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Obtendo os dados enviados na requisição",
+									"var requestBody = pm.request.body.raw ? JSON.parse(pm.request.body.raw) : {};",
+									"",
+									"// Obtendo o corpo da resposta da requisição",
+									"var responseBody = pm.response.json();",
+									"",
+									"// Teste 1: Verificando se o código de status é 201 (Created)",
+									"pm.test(\"Status code deve ser 201 (Created)\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"// Teste 2: Verificando se a resposta contém os campos esperados: id, title, body e userId",
+									"pm.test(\"O corpo da resposta deve conter os campos: id, title, body e userId\", function () {",
+									"    pm.expect(responseBody).to.have.property('id');",
+									"    pm.expect(responseBody).to.have.property('title');",
+									"    pm.expect(responseBody).to.have.property('body');",
+									"    pm.expect(responseBody).to.have.property('userId');",
+									"});",
+									"",
+									"// Teste 3: Verificando se o título e corpo do post enviados na requisição estão presentes na resposta",
+									"pm.test(\"O título e corpo do post enviados na requisição devem estar presentes na resposta\", function () {",
+									"    pm.expect(responseBody.title).to.eql(requestBody.title);",
+									"    pm.expect(responseBody.body).to.eql(requestBody.body);",
+									"});",
+									"",
+									"// Teste 4: Verificando se a resposta segue o esquema esperado",
+									"const expectedSchema = {",
+									"  \"type\": \"object\",",
+									"  \"properties\": {",
+									"    \"id\": { \"type\": \"integer\" },",
+									"    \"title\": { \"type\": \"string\" },",
+									"    \"body\": { \"type\": \"string\" },",
+									"    \"userId\": { \"type\": \"integer\" }",
+									"  },",
+									"  \"required\": [\"id\", \"title\", \"body\", \"userId\"]",
+									"};",
+									"",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "",
+								"value": "",
+								"type": "text",
+								"disabled": true
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"userId\": 1,\n    \"title\": \"xxxxx\",\n    \"body\": \"xxxxx\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar o retorno de um unico id Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Obter os dados da resposta da requisição POST",
+									"let responseJson = pm.response.json();",
+									"",
+									"// Salvar o ID do novo post adicionado",
+									"let newPostId = responseJson.id;",
+									"",
+									"// Fazer uma requisição GET para obter todos os posts",
+									"pm.sendRequest({",
+									"    url: 'https://jsonplaceholder.typicode.com/posts',",
+									"    method: 'GET'",
+									"}, function (err, res) {",
+									"    // Validar se a requisição GET foi bem-sucedida",
+									"    pm.test(\"A requisição GET para todos os posts foi bem-sucedida\", function () {",
+									"        pm.expect(res).to.have.status(200);",
+									"        pm.expect(res.json()).to.be.an('array');",
+									"    });",
+									"",
+									"    // Obter o último post da lista",
+									"    let allPosts = res.json();",
+									"    let lastPost = allPosts[allPosts.length - 1];",
+									"",
+									"    // Validar que o último post é o que foi recém-adicionado",
+									"    pm.test(\"O último post é o que foi adicionado\", function () {",
+									"        pm.expect(lastPost.id).to.equal(newPostId);",
+									"        pm.expect(lastPost.title).to.equal(responseJson.title);",
+									"        pm.expect(lastPost.body).to.equal(responseJson.body);",
+									"        pm.expect(lastPost.userId).to.equal(responseJson.userId);",
+									"    });",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/posts",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"posts"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "SUCESSO COMENTARIO",
+			"item": [
+				{
+					"name": "Validar retorno da lista de comentários Copy",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que a resposta contém uma lista de comentários",
+									"pm.test(\"Resposta deve ser um array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array'); ",
+									"    pm.expect(jsonData.length).to.be.greaterThan(0); ",
+									"});",
+									"",
+									"// Teste para verificar se os objetos têm as propriedades esperadas: postId, id, name, email, body",
+									"pm.test(\"Propriedades corretas\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    jsonData.forEach(function(comment) {",
+									"        pm.expect(comment).to.have.property(\"postId\");",
+									"        pm.expect(comment).to.have.property(\"id\");",
+									"        pm.expect(comment).to.have.property(\"name\");",
+									"        pm.expect(comment).to.have.property(\"email\");",
+									"        pm.expect(comment).to.have.property(\"body\");",
+									"    });",
+									"});",
+									"",
+									"// Teste de Schema para validar a estrutura dos comentários",
+									"const expectedSchema = {",
+									"    \"type\": \"array\",  ",
+									"    \"items\": {  ",
+									"        \"type\": \"object\",",
+									"        \"properties\": {",
+									"            \"postId\": { \"type\": \"integer\" },  ",
+									"            \"id\": { \"type\": \"integer\" },      ",
+									"            \"name\": { \"type\": \"string\" },     ",
+									"            \"email\": { \"type\": \"string\" },    ",
+									"            \"body\": { \"type\": \"string\" }      ",
+									"        },",
+									"        \"required\": [\"postId\", \"id\", \"name\", \"email\", \"body\"]  ",
+									"    }",
+									"};",
+									"",
+									"// Teste para validar se a resposta segue o esquema esperado",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar retorno da lista de comentários Copy 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 201 (Created)",
+									"pm.test(\"Status Code is 201 Created\", function () {",
+									"    pm.response.to.have.status(201);",
+									"});",
+									"",
+									"// Teste para validar que o novo comentário foi criado corretamente",
+									"pm.test(\"Corpo e validação de mensagem\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.have.property(\"postId\");",
+									"    pm.expect(jsonData).to.have.property(\"name\");",
+									"    pm.expect(jsonData).to.have.property(\"email\");",
+									"    pm.expect(jsonData).to.have.property(\"body\");",
+									"    pm.expect(jsonData).to.have.property(\"id\").that.is.a('number');",
+									"});",
+									"",
+									"// Teste de Schema para validar a estrutura do comentário criado",
+									"const expectedSchema = {",
+									"    \"type\": \"object\",  ",
+									"    \"properties\": {",
+									"        \"postId\": { \"type\": \"integer\" },  ",
+									"        \"id\": { \"type\": \"integer\" },      ",
+									"        \"name\": { \"type\": \"string\" },     ",
+									"        \"email\": { \"type\": \"string\" },    ",
+									"        \"body\": { \"type\": \"string\" }      ",
+									"    },",
+									"    \"required\": [\"postId\", \"id\", \"name\", \"email\", \"body\"]  ",
+									"};",
+									"",
+									"// Teste para validar se a resposta segue o esquema esperado",
+									"pm.test(\"A resposta segue o esquema esperado\", function () {",
+									"    pm.response.to.have.jsonSchema(expectedSchema);",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"postId\": 1,\n    \"name\": \"Novo Comentário\",\n    \"email\": \"comentario@exemplo.com\",\n    \"body\": \"Este é o conteúdo do novo comentário.\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validar retorno da lista de comentários Copy 2",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Teste para validar o código de status 200",
+									"pm.test(\"Status Code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"",
+									"// Teste para verificar que o novo comentário está na lista",
+									"pm.test(\"The new comment is in the list of comments\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    var newCommentId = pm.environment.get(\"newCommentId\");",
+									"",
+									"    // Procurar o comentário na lista de comentários com o ID que foi retornado",
+									"    var commentFound = jsonData.some(function(comment) {",
+									"        return comment.id === newCommentId;",
+									"    });",
+									"",
+									"    pm.expect(commentFound).to.be.true;",
+									"});",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Teste de performance tempo de resposta da API",
+			"item": [
+				{
+					"name": "Resposta Posts",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Obter o tempo de resposta",
+									"let responseTime = pm.response.responseTime;",
+									"",
+									"// Teste para validar se o tempo de resposta está dentro de um limite aceitável",
+									"pm.test(\"A requisição retornou dentro do tempo esperado\", function () {",
+									"    pm.expect(responseTime).to.be.below(500);  ",
+									"});",
+									"",
+									"// Exibir o tempo de resposta no console",
+									"console.log(\"Tempo de Resposta: \" + responseTime + \"ms\");",
+									"",
+									"// Se o tempo de resposta for maior que 500ms, registrar um alerta no console",
+									"if (responseTime > 500) {",
+									"    console.warn(\"Alerta: O tempo de resposta está acima de 500ms!\");",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}posts",
+							"host": [
+								"{{base_url}}posts"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Resposta Cmentários",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"// Obter o tempo de resposta",
+									"let responseTime = pm.response.responseTime;",
+									"",
+									"// Teste para validar se o tempo de resposta está dentro de um limite aceitável",
+									"pm.test(\"A requisição retornou dentro do tempo esperado\", function () {",
+									"    pm.expect(responseTime).to.be.below(500);  ",
+									"});",
+									"",
+									"// Exibir o tempo de resposta no console",
+									"console.log(\"Tempo de Resposta: \" + responseTime + \"ms\");",
+									"",
+									"// Se o tempo de resposta for maior que 500ms, registrar um alerta no console",
+									"if (responseTime > 500) {",
+									"    console.warn(\"Alerta: O tempo de resposta está acima de 500ms!\");",
+									"}",
+									""
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/comments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"comments"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}
